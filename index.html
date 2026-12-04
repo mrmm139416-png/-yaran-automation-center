@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YARAN AUTOMATION CENTER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <section class="login-card">
+    <div class="brand-mark">Y</div><p class="eyebrow">YARAN • ADMINISTRATIVE SYSTEM</p>
+    <h1>سامانه اتوماسیون یاران</h1><p class="muted">ورود امن به مرکز مدیریت هیئت یاران موعود</p>
+    <form id="loginForm"><label>نام کاربری</label><input name="username" required autocomplete="username" placeholder="نام کاربری">
+    <label>رمز عبور</label><input name="password" type="password" required autocomplete="current-password" placeholder="رمز عبور">
+    <button class="primary wide">ورود به سامانه</button><p id="loginError" class="error"></p></form>
+  </section>
+</div>
+<div id="appView" class="shell hidden">
+  <aside class="sidebar"><div class="brand"><div class="brand-mark small">Y</div><div><b>YARAN</b><small>AUTOMATION CENTER</small></div></div>
+    <div class="side-label">میز کار</div><button class="nav active" data-page="dashboard">▦　داشبورد</button>
+    <div class="side-label">مدیریت سازمان</div>
+    <button class="nav" data-page="letter">✉　دبیرخانه و مکاتبات</button><button class="nav" data-page="task">✓　وظایف و پیگیری</button>
+    <button class="nav" data-page="meeting">▣　جلسات</button><button class="nav" data-page="request">▤　درخواست‌ها</button><button class="nav" data-page="notice">◈　اطلاعیه‌ها</button>
+    <div class="side-bottom"><span id="userLabel">کاربر</span><button id="logoutBtn" class="logout">خروج از حساب ↗</button></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><span class="eyebrow">YARAN / WORKSPACE</span><h2 id="pageTitle">داشبورد مدیریتی</h2></div><div class="top-actions"><span class="live-dot">سامانه فعال</span><button id="newBtn" class="primary">＋ ثبت مورد جدید</button></div></header>
+  <section id="dashboardPage"><div class="welcome"><div><span class="eyebrow">خوش آمدید</span><h2>مرکز فرماندهی یاران</h2><p>نمای کلی فعالیت‌ها و امور جاری مجموعه</p></div><div class="welcome-symbol">Y.</div></div>
+  <div class="stats" id="stats"></div><section class="panel"><div class="panel-head"><div><h3>آخرین فعالیت‌ها</h3><p class="muted">جدیدترین موارد ثبت‌شده در سامانه</p></div></div><div id="recent" class="recent"></div></section></section>
+  <section id="recordsPage" class="hidden"><div class="panel"><div class="panel-head"><div><h3 id="recordsHeading">فهرست</h3><p class="muted">ثبت، مشاهده و پیگیری اطلاعات</p></div><input id="filterInput" class="search" placeholder="جست‌وجو در عنوان..."></div><div id="recordList"></div></div></section>
+  <footer>YARAN AUTOMATION CENTER <span>نسخه آغازین 1.0</span></footer>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><form id="recordForm" class="modal-card"><div class="panel-head"><h3>ثبت مورد جدید</h3><button type="button" id="closeModal" class="close">×</button></div>
+<label>عنوان</label><input name="title" required maxlength="240" placeholder="عنوان را وارد کنید">
+<label>شرح / جزئیات</label><textarea name="body" rows="4" placeholder="توضیحات تکمیلی..."></textarea>
+<div class="two"><div><label>مسئول پیگیری</label><input name="assignee" placeholder="نام مسئول"></div><div><label>مهلت انجام</label><input name="due_date" type="date"></div></div>
+<label>وضعیت</label><select name="status"><option>ثبت‌شده</option><option>در حال بررسی</option><option>در حال انجام</option><option>تکمیل‌شده</option><option>بایگانی</option></select>
+<button class="primary wide">ذخیره اطلاعات</button><p id="formError" class="error"></p></form></div>
+<script src="/static/app.js"></script>
+</body></html>
